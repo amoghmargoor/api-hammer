@@ -1,0 +1,6 @@
+name: Development
+variables:
+  BASE_URL: http://localhost:3000
+  API_KEY: dev-api-key-12345
+  USERNAME: dev_user
+  GITHUB_TOKEN: ghp_your_dev_token_here

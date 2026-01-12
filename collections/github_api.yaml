@@ -1,0 +1,51 @@
+name: GitHub API Examples
+description: Sample collection for testing GitHub API endpoints
+requests:
+  - name: Get GitHub User
+    method: GET
+    url: https://api.github.com/users/{{username}}
+    description: Fetch public information about a GitHub user
+    headers:
+      Accept: application/vnd.github.v3+json
+
+  - name: List User Repos
+    method: GET
+    url: https://api.github.com/users/{{username}}/repos
+    query_params:
+      sort: updated
+      per_page: "10"
+    description: List public repositories for a user
+
+  - name: Create Gist
+    method: POST
+    url: https://api.github.com/gists
+    headers:
+      Accept: application/vnd.github.v3+json
+      Content-Type: application/json
+    auth:
+      type: Bearer
+      token: "{{GITHUB_TOKEN}}"
+    body: |
+      {
+        "description": "Test gist from API Hammer",
+        "public": true,
+        "files": {
+          "test.md": {
+            "content": "# Hello from API Hammer!"
+          }
+        }
+      }
+    description: Create a new GitHub Gist (requires authentication)
+
+  - name: Search Repositories
+    method: GET
+    url: https://api.github.com/search/repositories
+    query_params:
+      q: "language:rust stars:>1000"
+      sort: stars
+      order: desc
+      per_page: "5"
+    description: Search for popular Rust repositories
+
+variables:
+  username: octocat

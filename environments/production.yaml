@@ -1,0 +1,6 @@
+name: Production
+variables:
+  BASE_URL: https://api.production.com
+  API_KEY: "{{ENV_PROD_API_KEY}}"
+  USERNAME: prod_user
+  GITHUB_TOKEN: "{{ENV_GITHUB_TOKEN}}"
